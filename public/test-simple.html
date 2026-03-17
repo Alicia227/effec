@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIG Academy - Test Inscription</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, sans-serif; 
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+      color: white;
+      padding: 20px;
+    }
+    .container { max-width: 500px; margin: 0 auto; }
+    h1 { text-align: center; margin-bottom: 30px; color: #10b981; font-size: 28px; }
+    .logo { text-align: center; margin-bottom: 20px; }
+    .logo span { font-size: 40px; font-weight: bold; background: linear-gradient(to right, #10b981, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 20px;
+    }
+    .card h2 { color: #10b981; margin-bottom: 20px; font-size: 20px; text-align: center; }
+    
+    .form-group { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; color: #94a3b8; font-size: 14px; }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus { 
+      outline: none; 
+      border-color: #10b981; 
+    }
+    input::placeholder { color: #64748b; }
+    
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(to right, #10b981, #14b8a6);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    button:hover { transform: scale(1.02); opacity: 0.95; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    
+    .result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .success { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #10b981; }
+    .error { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ef4444; }
+    
+    .toggle { 
+      text-align: center; 
+      margin-top: 20px; 
+      color: #64748b; 
+      font-size: 14px;
+    }
+    .toggle a { 
+      color: #10b981; 
+      text-decoration: none; 
+      cursor: pointer;
+    }
+    .toggle a:hover { text-decoration: underline; }
+    
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #10b981;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+    
+    .hidden { display: none; }
+    
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #64748b;
+      font-size: 13px;
+    }
+    .footer a { color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo"><span>🗺️ SIG ACADEMY</span></div>
+    
+    <!-- INSCRIPTION -->
+    <div id="register-card" class="card">
+      <h2>📝 Inscription</h2>
+      <p style="text-align:center; margin-bottom:20px;"><span class="badge">Formation Gratuite</span></p>
+      
+      <form id="register-form">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" id="reg-nom" required placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" id="reg-prenom" required placeholder="Votre prénom">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="reg-email" required placeholder="votre@email.com">
+        </div>
+        
+        <div class="form-group">
+          <label>Pays</label>
+          <select id="reg-pays">
+            <option value="Bénin">Bénin</option>
+            <option value="Togo">Togo</option>
+            <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+            <option value="Sénégal">Sénégal</option>
+            <option value="Mali">Mali</option>
+            <option value="Burkina Faso">Burkina Faso</option>
+            <option value="Niger">Niger</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Mot de passe * (min 6 caractères)</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="••••••••">
+        </div>
+        
+        <div class="form-group">
+          <label>Confirmer mot de passe *</label>
+          <input type="password" id="reg-confirm" required placeholder="••••••••">
+        </div>
+        
+        <button type="submit" id="reg-btn">✅ Créer mon compte</button>
+      </form>
+      
+      <div id="register-result" class="result"></div>
+      
+      <div class="toggle">
+        Déjà un compte ? <a onclick="showLogin()">Se connecter</a>
+      </div>
+    </div>
+    
+    <!-- CONNEXION -->
+    <div id="login-card" class="card hidden">
+      <h2>🔐 Connexion</h2>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="login-email" required placeholder="votre@email.com">
+        </div>
+        
+        <div class="form-group">
+          <label>Mot de passe *</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        
+        <button type="submit" id="login-btn">🔐 Se connecter</button>
+      </form>
+      
+      <div id="login-result" class="result"></div>
+      
+      <div class="toggle">
+        Pas encore de compte ? <a onclick="showRegister()">S'inscrire</a>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>📧 <a href="mailto:geraudadf@gmail.com">geraudadf@gmail.com</a> | 📱 <a href="https://wa.me/22944255427">WhatsApp</a></p>
+    </div>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById('register-card').classList.add('hidden');
+      document.getElementById('login-card').classList.remove('hidden');
+    }
+    
+    function showRegister() {
+      document.getElementById('login-card').classList.add('hidden');
+      document.getElementById('register-card').classList.remove('hidden');
+    }
+    
+    function showResult(elementId, isSuccess, message) {
+      const el = document.getElementById(elementId);
+      el.className = 'result ' + (isSuccess ? 'success' : 'error');
+      el.textContent = message;
+      el.style.display = 'block';
+    }
+    
+    // INSCRIPTION
+    document.getElementById('register-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('reg-btn');
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      
+      if (password !== confirm) {
+        showResult('register-result', false, '❌ Les mots de passe ne correspondent pas');
+        return;
+      }
+      
+      btn.disabled = true;
+      btn.textContent = '⏳ Inscription en cours...';
+      
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nom: document.getElementById('reg-nom').value,
+            prenom: document.getElementById('reg-prenom').value,
+            email: document.getElementById('reg-email').value,
+            pays: document.getElementById('reg-pays').value,
+            password: password,
+            type: 'gratuit'
+          })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          showResult('register-result', true, 
+            '✅ INSCRIPTION RÉUSSIE !\n\n' +
+            '👤 Compte créé :\n' +
+            '   Email: ' + data.user.email + '\n' +
+            '   Nom: ' + data.user.nom + ' ' + data.user.prenom + '\n' +
+            '   Type: ' + data.user.type + '\n\n' +
+            '🎉 Vous pouvez maintenant vous connecter !'
+          );
+          document.getElementById('register-form').reset();
+        } else {
+          showResult('register-result', false, '❌ ' + (data.error || 'Erreur lors de l\'inscription'));
+        }
+      } catch (err) {
+        showResult('register-result', false, '❌ Erreur de connexion: ' + err.message);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '✅ Créer mon compte';
+    });
+    
+    // CONNEXION
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Connexion...';
+      
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('login-email').value,
+            password: document.getElementById('login-password').value
+          })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          showResult('login-result', true, 
+            '✅ CONNEXION RÉUSSIE !\n\n' +
+            '👋 Bienvenue ' + data.user.prenom + ' !\n' +
+            '   Email: ' + data.user.email + '\n' +
+            '   Nom: ' + data.user.nom + ' ' + data.user.prenom + '\n' +
+            '   Type: ' + data.user.type
+          );
+        } else {
+          showResult('login-result', false, '❌ ' + (data.error || 'Erreur de connexion'));
+        }
+      } catch (err) {
+        showResult('login-result', false, '❌ Erreur de connexion: ' + err.message);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '🔐 Se connecter';
+    });
+  </script>
+</body>
+</html>

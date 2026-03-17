@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Utilisateur de la plateforme
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  nom          String
+  prenom       String
+  pays         String    @default("Bénin")
+  password     String
+  type         String    @default("gratuit") // "gratuit" ou "payant"
+  status       String    @default("actif") // "actif", "suspendu", "banni"
+  codeUsed     String?   // Code utilisé pour formation payante
+  lastActivity DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  messages     Message[]
+  progressions Progression[]
+  badges       UserBadge[]
+}
+
+// Codes d'accès pour formation payante
+model AccessCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  used      Boolean   @default(false)
+  usedBy    String?
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+// Messages entre utilisateurs et formateur
+model Message {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  sender    String   @default("user") // "user" ou "admin"
+  read      Boolean  @default(false)
+  replied   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Progression dans les modules
+model Progression {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moduleCode String
+  completed  Boolean  @default(false)
+  progress   Int      @default(0)
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+  
+  @@unique([userId, moduleCode])
+}
+
+// Badges obtenus par l'utilisateur
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeCode String
+  badgeName String
+  earnedAt  DateTime @default(now())
+  
+  @@unique([userId, badgeCode])
+}
+
+// Administrateur
+model Admin {
+  id           String   @id @default(cuid())
+  serialNumber String   @unique
+  password     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
